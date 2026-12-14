@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 33% 98%;
+    --foreground: 222 32% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 32% 12%;
+    --muted: 214 20% 95%;
+    --muted-foreground: 217 12% 45%;
+    --border: 214 20% 89%;
+    --input: 214 20% 88%;
+    --ring: 224 76% 40%;
+    --primary: 224 76% 40%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 223 100% 96%;
+    --secondary: 214 20% 95%;
+    --secondary-foreground: 222 32% 18%;
+    --accent: 223 100% 96%;
+    --accent-foreground: 224 76% 34%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 58% 34%;
+    --warning: 32 92% 44%;
+    --danger: 0 72% 48%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 222 34% 8%;
+    --foreground: 213 25% 94%;
+    --card: 222 30% 11%;
+    --card-foreground: 213 25% 94%;
+    --muted: 222 24% 16%;
+    --muted-foreground: 215 16% 66%;
+    --border: 222 22% 20%;
+    --input: 222 22% 22%;
+    --ring: 221 83% 62%;
+    --primary: 221 83% 62%;
+    --primary-foreground: 222 40% 10%;
+    --primary-soft: 222 42% 20%;
+    --secondary: 222 24% 16%;
+    --secondary-foreground: 213 25% 92%;
+    --accent: 222 42% 20%;
+    --accent-foreground: 221 90% 82%;
+    --destructive: 0 65% 56%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 48% 52%;
+    --warning: 36 90% 58%;
+    --danger: 0 68% 60%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.18);
+  }
+}
+
+@layer components {
+  .card-surface {
+    @apply rounded-lg border border-border bg-card;
+    box-shadow: 0 1px 2px hsl(222 32% 12% / 0.04);
+  }
+
+  .table-wrap {
+    @apply overflow-x-auto;
+  }
+
+  .field-label {
+    @apply text-[13px] font-medium text-foreground;
+  }
+
+  .hint {
+    @apply text-xs text-muted-foreground;
+  }
+
+  .scroll-area {
+    scrollbar-width: thin;
+  }
+}
+
+@keyframes vr-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-rise {
+  animation: vr-rise 0.24s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
